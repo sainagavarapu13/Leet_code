@@ -9,8 +9,8 @@ public:
             for (int j=i;j<n;j++) {
                 if (nums[j]%k!=0)
                     break;
-                g = gcd(g, nums[j]/k);
-                if (g==1)
+                g = gcd(g, nums[j]);
+                if (g==k)
                     ans++;
             }
         }
