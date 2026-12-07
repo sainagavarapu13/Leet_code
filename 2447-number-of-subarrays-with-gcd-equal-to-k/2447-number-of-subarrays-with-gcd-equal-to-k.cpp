@@ -1,17 +1,19 @@
+
 class Solution {
 public:
     int subarrayGCD(vector<int>& nums, int k) {
-        int cnt =0;
-        for( int i=0;i<nums.size();i++)
-        {
-            int g=nums[i];
-            for( int j=i;j<nums.size();j++){
-                g = gcd(g,nums[j]);
-                if( g ==k) cnt++;
+        int n = nums.size();
+        int ans = 0;
+        for (int i=0;i<n;i++) {
+            int g = 0;
+            for (int j=i;j<n;j++) {
+                if (nums[j]%k!=0)
+                    break;
+                g = gcd(g, nums[j]/k);
+                if (g==1)
+                    ans++;
             }
-            
         }
-        return cnt;
-
+        return ans;
     }
 };
