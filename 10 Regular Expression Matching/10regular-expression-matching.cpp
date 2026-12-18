@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool solve(int i,int j,string& s,string& p,vector<vector<int>>& v){
+    bool solve(int i,int j,string& s,string& p,vector<vector<int>>& v){ 
         if(j==p.size()) return i==s.size();
         if(v[i][j]!=-1) return v[i][j];
         bool st = (i<s.size() && (s[i]==p[j] || p[j]=='.'));
